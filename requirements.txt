@@ -1,0 +1,8 @@
+certifi==2026.2.25
+charset-normalizer==3.4.5
+idna==3.11
+packaging @ file:///opt/miniconda3/conda-bld/packaging_1761049079066/work
+psycopg2-binary==2.9.11
+python-dotenv==1.2.2
+requests==2.32.5
+urllib3==2.6.3
