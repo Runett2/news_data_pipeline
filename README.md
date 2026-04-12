@@ -1,47 +1,53 @@
-# News Data Pipeline
+# AI News Pipeline
 
-An ETL pipeline that collects news articles from NewsAPI,
-stores them as JSON files, and loads them into PostgreSQL.
+I built a pipeline that collects news, processes it, and generates concise summaries using an LLM.
 
-## Architecture
+---
 
-NewsAPI
-   ↓
-collect_news.py
-   ↓
-JSON (data/)
-   ↓
-load_news.py
-   ↓
-PostgreSQL
+## What it does
 
-## Setup
+- Fetches news articles from NewsAPI
+- Stores raw data as JSON files
+- Loads structured data into PostgreSQL
+- Combines article fields (title, description, content)
+- Generates short summaries using the OpenAI API
+- Handles duplicate articles using database constraints
 
-### 1 Install dependencies
+---
 
-pip install -r requirements.txt
+## How it works
+The pipeline is split into simple steps:
 
-### 2 Create .env
+- `collect_news.py`  
+  Fetches articles and saves them locally
 
-Copy .env.example
+- `load_news.py`  
+  Loads data into PostgreSQL and generates summaries
 
-NEWS_API_KEY=your_api_key
-NEWS_COUNTRY=us
-NEWS_CATEGORY=technology
+- `summarizer.py`  
+  Handles text preprocessing and LLM-based summarization
 
-### 3 Run pipeline
+- `pipeline.py`  
+  Runs the whole process end-to-end
 
-python src/pipeline.py
+---
 
-## Database schema
+## Why I built this
+I wanted to go beyond basic data collection and try building something closer to a real data workflow.
 
-Table: news
+This project helped me understand:
+- How ETL pipelines are structured
+- How to integrate APIs into a data workflow
+- The difference between raw data and usable data
+- How LLMs can be used in practical applications
 
-id
-title
-description
-content
-source
-author
-published_at
-url
+---
+
+## Tech Stack
+
+- Python
+- PostgreSQL
+- NewsAPI
+- OpenAI API
+
+---
